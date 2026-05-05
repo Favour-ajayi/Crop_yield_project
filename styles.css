@@ -1,0 +1,200 @@
+/*LOGIN STYLING*/
+.farmer-login-card {
+    background-color: #238b45;
+    padding: 30px;
+    border-radius: 15px;
+    border-top: 10px solid #2e7d32; /* Top Green Border */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    margin-top: 20px;
+    text-align: center;
+}
+/* Style for the 'Login' text inside the card */
+.farmer-login-card h2 {
+    color: #1b5e20 !important;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+/* Earthy button specifically for the login */
+.stButton > button {
+    background-color: #4caf50 !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 5px;
+    font-weight: bold;
+    width: 100%;
+}
+
+
+/* MAIN BACKGROUND */
+.stApp {
+    background:#238b45;
+} 
+/* HIDE STREAMLIT TOP BAR */
+header[data-testid="stHeader"] {
+    display: transparent;
+}
+/* SIDEBAR BACKGROUND */
+[data-testid="stSidebar"] {
+    background:#ffffff;
+    /*color: white;*/
+}
+/* SIDEBAR TEXT */
+[data-testid="stSidebar"] * {
+    color:black;
+}
+/* SIDEBAR INFO BOX */
+[data-testid="stSidebar"] .stAlert {
+    background-color: #388e3c;
+    border-radius: 10px;
+    border: none;
+}
+
+/* SIDEBAR BUTTON STYLE */
+section[data-testid="stSidebar"] .stButton > button {
+    width: 100%;
+    border-radius: 12px;
+    height: 45px;
+    font-size: 15px;
+    font-weight: 500;
+
+    background-color: #2e7d32;
+    color:black;
+    border: none;
+
+    margin-bottom: 12px;  /* spacing between buttons */
+
+    transition: all 0.3s ease;
+}
+
+/* HOVER EFFECT */
+section[data-testid="stSidebar"] .stButton > button:hover {
+    background-color: #66bb6a;
+    color:black;
+    transform: scale(1.03);
+}
+/* CTA BUTTON (HOMEPAGE) */
+div.stButton > button {
+    background: linear-gradient(135deg, #43a047, #66bb6a);
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+   
+    border: none;
+    border-radius: 12px;
+
+    padding: 12px 20px;
+    
+    height: 70px;
+
+    transition: all 0.3s ease;
+}
+
+/* HOVER EFFECT */
+div.stButton > button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    background: linear-gradient(135deg, #2e7d32, #4caf50);
+}
+
+/* CLICK EFFECT */
+div.stButton > button:active {
+    transform: scale(0.97);
+}
+/* TARGET STREAMLIT IMAGE */
+[data-testid="stImage"] img {
+    width: 130% !important;   /* makes image bigger than container */
+    max-width: none !important;
+     height: 450px !important;   /* increase height */
+     object-fit: cover;          /* prevents stretching */
+
+    border-radius: 20px;
+
+    /* makes it feel like it’s covering more space */
+    transform: scale(1.15);
+
+    /* optional: shift image slightly left */
+    margin-left: 27px;
+    margin-top:-15px; /* pushes it upward */
+}
+
+/* INPUT BOXES */
+.stNumberInput, .stSelectbox {
+    background-color:#a1d99b;
+    border-radius: 10px;
+    padding: 8px;
+    border: 1px solid #ffffff;
+}
+
+
+/* LABELS */
+label {
+    font-weight: 600;
+    color: #2e7d32;
+}
+/* EXPANDER STYLE */
+
+/* EXPANDER HEADER */
+[data-testid="stExpander"] summary p {
+    font-size: 25px !important;
+    font-weight: bold !important;
+    color: #74c476 !important;
+}
+[data-testid="stExpander"] summary:hover p{
+    color: #e6e7e6 !important;
+}
+/* EXPANDER CONTAINER (THE FULL BOX) */
+[data-testid="stExpander"] {
+    background-color: #74c476;
+    border-radius: 12px;
+    border: 1px solid #c8e6c9;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+/* RESULT BOX */
+.result-box {
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    margin-top: 20px;
+    border: 2px solid #2e7d32;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+/* RESULT TITLE */
+.result-box h3 {
+    color: #1b5e20;
+    margin-bottom: 10px;
+}
+/* RESULT BOX */
+.result-box {
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    margin-top: 20px;
+    border: 2px solid #2e7d32;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+/* RESULT TITLE */
+.result-box h3 {
+    color: #1b5e20;
+    margin-bottom: 10px;
+}
+/* MAIN RESULT NUMBER */
+.result-box h1 {
+    color: #2e7d32;
+    font-size: 40px;
+    margin: 10px 0;
+}
+
+/* SMALL TEXT */
+.result-box p {
+    color: #33691e;
+    font-size: 16px;
+}
+.result-box:hover {
+    transform: scale(1.02);
+    transition: 0.3s;
+}
