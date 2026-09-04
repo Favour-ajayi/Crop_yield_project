@@ -43,7 +43,7 @@ def ussd_handler():
     # LEVEL 2: Name (Skip/Confirm if known)
     elif len(levels) == 2:
         if saved_name:
-            response = f"CON Using saved name: {saved_name}\n1. Continue\n2. Change Name"
+            response = f"CON Using saved name: {saved_nam.e}\n1. Continue\n2. Change Name"
         else:
             response = "CON Enter your Name:"
     
