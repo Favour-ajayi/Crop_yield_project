@@ -6,8 +6,20 @@ import pandas as pd
 
 
 # --- CONFIGURATION ---
-SUPABASE_URL = "https://exaqqticwwunrhusowrv.supabase.co"
-SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV4YXFxdGljd3d1bnJodXNvd3J2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQzNjc4MzYsImV4cCI6MjA4OTk0MzgzNn0.lSCfoxZLHJlbO2av31HGKXYY3jyR41sPYevGZc8n-X4" # Put your real key here
+import os
+import tomllib
+
+def load_supabase_creds():
+    # On a host, use environment variables; locally, read secrets.toml
+    url = os.environ.get("SUPABASE_URL")
+    key = os.environ.get("SUPABASE_KEY")
+    if url and key:
+        return url, key
+    with open(".streamlit/secrets.toml", "rb") as f:
+        s = tomllib.load(f)["supabase"]
+    return s["url"], s["key"]
+
+SUPABASE_URL, SUPABASE_KEY = load_supabase_creds()
 supabase = create_client(SUPABASE_URL, SUPABASE_KEY)
 
 #Load model directly
@@ -121,7 +133,7 @@ def ussd_handler(request_data):
             hist = supabase.table("Predictions_NG").select("*").eq("name", saved_name).order("Date_recorded", desc=True).limit(1).execute()
             if hist.data:
                 res = hist.data[0]
-                response = f"END Last: {res['Crop']}\nYield: {res.get('Predicted_yield', 0)} Tons/Ha"
+                response = f"END Last: {res['Crop']}\nYield: {round(res.get('Predicted_yield', 0), 2)} Tons/Ha"
             else:
                 response = "END No history found."
         except Exception:

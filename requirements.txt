@@ -1,6 +1,7 @@
-streamlit
+streamlit[auth]
 supabase
 pandas
 joblib
-scikit-learn
+scikit-learn==1.4.2
 requests
+bcrypt

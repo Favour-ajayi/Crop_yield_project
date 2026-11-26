@@ -1,3 +1,6 @@
 __pycache__/
 venv/
 .env
+.streamlit/secrets.toml
+contact_messages.csv
+ngrok.exe

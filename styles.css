@@ -198,3 +198,10 @@ label {
     transform: scale(1.02);
     transition: 0.3s;
 }
+/* White rounded border for Predict form and History container */
+[data-testid="stForm"],
+.st-key-history_box {
+    border: 2px solid white !important;
+    border-radius: 20px !important;
+    padding: 25px !important;
+}
